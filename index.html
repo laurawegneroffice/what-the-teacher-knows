@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive methodology walkthrough for What the Teacher Knows by Laura Sophie Wegner.">
+  <title>What the Teacher Knows | Methodology</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-title" href="#top">What the Teacher Knows</a>
+    <nav class="topbar-nav" aria-label="Page navigation">
+      <a href="#design">Design</a>
+      <a href="#attribution">Attribution</a>
+      <a href="#fairness">Fairness</a>
+      <a href="#methods">Methods</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero full-bleed">
+      <div class="hero-copy">
+        <p class="kicker">Probe-based knowledge distillation for clinical ICD coding</p>
+        <div class="author-block">
+          <span>Laura Sophie Wegner</span>
+          <span>August 2026</span>
+        </div>
+
+        <h1>Which part of a distillation pipeline is actually responsible for the gain in held-out ICD coding performance?</h1>
+
+        <p class="hero-summary">A 32B teacher, label-supervised probes over its hidden states, and a 149M student can produce a strong downstream result. The methodological question is whether the improvement in held-out top-50 ICD-10 coding performance comes from information in the teacher representation or from the supervised ICD-10 labels used to fit the probes and train the student.</p>
+
+        <div class="hero-rail" aria-label="Study overview">
+          <div><span>Teacher</span><strong>Qwen2.5-32B-Instruct</strong></div>
+          <div><span>Student</span><strong>ModernBERT-base · 149M</strong></div>
+          <div><span>Cohort</span><strong>122,235 admissions</strong></div>
+          <div><span>Task</span><strong>Top-50 ICD-10 diagnoses</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section full-bleed" id="design">
+      <div class="section-heading">
+        <p class="section-number">01</p>
+        <div>
+          <p class="eyebrow">Experimental design</p>
+          <h2>Probe-based knowledge distillation, separated into the claims it needs to support</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">A probe is a task-specific classifier fitted to a frozen model representation. Here, one probe is fitted per ICD-10 code. Its continuous probabilities become soft training targets for a smaller student, while the recorded ICD-10 codes provide the hard targets.</p>
+
+      <div class="pipeline-stage" aria-label="Distillation pipeline">
+        <div class="pipeline-line" aria-hidden="true"></div>
+        <article class="pipeline-node node-1">
+          <span class="node-marker">A</span>
+          <p class="node-type">Input</p>
+          <h3>Discharge summary</h3>
+          <p>First 3,000 tokens</p>
+        </article>
+        <article class="pipeline-node node-2">
+          <span class="node-marker">B</span>
+          <p class="node-type">Frozen teacher</p>
+          <h3>Qwen2.5-32B-Instruct</h3>
+          <p>Final prompt-token hidden states</p>
+        </article>
+        <article class="pipeline-node node-3">
+          <span class="node-marker">C</span>
+          <p class="node-type">Task-specific readout</p>
+          <h3>50 linear probes</h3>
+          <p>One probability per ICD-10 code</p>
+        </article>
+        <article class="pipeline-node node-4">
+          <span class="node-marker">D</span>
+          <p class="node-type">Student</p>
+          <h3>ModernBERT-base</h3>
+          <p>Predicts all 50 codes directly from the note</p>
+        </article>
+      </div>
+
+      <div class="objective-wrap">
+        <div class="objective-copy">
+          <p class="eyebrow">Student objective</p>
+          <h3>Two sources of supervision enter the same loss.</h3>
+          <p>That creates the attribution problem. If the student improves, the final metric alone cannot tell us whether the probe-derived target added information beyond the labels.</p>
+        </div>
+
+        <div class="formula-panel">
+          <div class="loss-equation" aria-label="Distillation loss">
+            <div class="eq-row">
+              <span class="eq-symbol">L =</span>
+              <span class="eq-expression">α · BCE( σ(z<sub>probe</sub> / T), σ(z<sub>student</sub> / T) )</span>
+              <span class="eq-note"><b>Soft-target term</b><small>probe probability, T = 2.0</small></span>
+            </div>
+            <div class="eq-row">
+              <span class="eq-symbol">+</span>
+              <span class="eq-expression">(1 − α) · BCE( y, σ(z<sub>student</sub>) )</span>
+              <span class="eq-note"><b>Hard-target term</b><small>recorded ICD-10 label</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logic-split">
+        <div>
+          <p class="eyebrow">Hypothesis</p>
+          <p>If the teacher representation contains task-relevant information beyond the recorded labels, adding probe probabilities should improve held-out student performance over a matched labels-only student.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Falsification test</p>
+          <p>If the labels-only student matches the student trained on both sources, the teacher-derived probe probabilities are not necessary for the observed gain in this setting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="attribution">
+      <div class="section-heading light-heading">
+        <p class="section-number">02</p>
+        <div>
+          <p class="eyebrow">Attributing predictive performance</p>
+          <h2>Three comparisons isolate three different claims</h2>
+        </div>
+      </div>
+
+      <div class="claim-grid">
+        <article class="claim" data-claim="a">
+          <header>
+            <span>Comparison A</span>
+            <h3>Prompted output vs. hidden-state probes</h3>
+          </header>
+          <p>Are the recorded ICD labels more accessible from the teacher’s hidden states than from its prompted answer?</p>
+          <div class="microf1-compare" aria-label="Prompted teacher versus probes micro-F1">
+            <div class="mf-row">
+              <div class="mf-label">Prompted teacher</div>
+              <div class="mf-track"><i class="mf-fill teacher" style="width:81.2%"></i></div>
+              <div class="mf-value">0.406</div>
+            </div>
+            <div class="mf-row">
+              <div class="mf-label">Linear probes</div>
+              <div class="mf-track"><i class="mf-fill probe" style="width:82.0%"></i></div>
+              <div class="mf-value">0.410</div>
+            </div>
+          </div>
+          <p class="claim-result">Paired difference <strong>+0.004 [−0.007, +0.016]</strong>. The probes did not materially improve on direct prompting.</p>
+        </article>
+
+        <article class="claim focus" data-claim="b">
+          <header>
+            <span>Comparison B</span>
+            <h3>Probe-derived targets vs. recorded labels</h3>
+          </header>
+          <p>Do teacher-derived probe probabilities add predictive value beyond the labels used to fit them?</p>
+
+          <div class="alpha-viz">
+            <div class="alpha-scale" aria-hidden="true">
+              <span>labels only</span><span>both</span><span>probes only</span>
+            </div>
+            <div class="alpha-line">
+              <button class="alpha-point" data-alpha="0" style="--p:0%" aria-label="Alpha 0 labels only"><i></i><b>0.693</b><small>α = 0</small></button>
+              <button class="alpha-point active" data-alpha="0.7" style="--p:70%" aria-label="Alpha 0.7 primary"><i></i><b>0.691</b><small>α = 0.7</small></button>
+              <button class="alpha-point" data-alpha="1" style="--p:100%" aria-label="Alpha 1 probes only"><i></i><b>0.491</b><small>α = 1</small></button>
+            </div>
+          </div>
+          <p class="alpha-explain" id="alphaExplain">Primary student: 70% weight on probe-derived soft targets and 30% on recorded labels.</p>
+          <p class="claim-result">Removing the probe term did not reduce performance. Removing the label term reduced micro-F1 by <strong>0.200</strong>. The recorded labels were sufficient for the main gain.</p>
+        </article>
+
+        <article class="claim" data-claim="c">
+          <header>
+            <span>Comparison C</span>
+            <h3>Continuous probabilities vs. thresholded decisions</h3>
+          </header>
+          <p>Does the continuous probe output carry information that is lost when the probability is thresholded?</p>
+          <div class="metric-contrast">
+            <div><span>continuous targets</span><strong>0.691</strong></div>
+            <div><span>binary decisions</span><strong>0.637</strong></div>
+          </div>
+          <p class="claim-result">Continuous probabilities were more useful than binary probe decisions, but still added no measurable value once the recorded labels were available.</p>
+        </article>
+      </div>
+
+      <div class="benchmark-band">
+        <p>Matched specialist baselines</p>
+        <div><span>PLM-ICD · 3,072 tokens</span><strong>0.703</strong></div>
+        <div><span>PLM-CA · 3,072 tokens</span><strong>0.702</strong></div>
+        <div><span>PLM-CA · 6,000 tokens</span><strong>0.752</strong></div>
+      </div>
+    </section>
+
+    <section class="section full-bleed" id="fairness">
+      <div class="section-heading">
+        <p class="section-number">03</p>
+        <div>
+          <p class="eyebrow">Fairness analysis</p>
+          <h2>Where a fairness constraint enters changes what it can change</h2>
+        </div>
+      </div>
+
+      <div class="fairness-intro">
+        <p><strong>Fairness is operationalised here as a constraint on a group-level prediction metric for each ICD code.</strong> No single definition is assumed to be the correct one. Four constraints are tested across race, insurance, age, and preferred language.</p>
+        <div class="constraint-table">
+          <div class="constraint-head">Metric</div>
+          <div class="constraint-head">What is constrained</div>
+          <div class="constraint-head">Example</div>
+
+          <div class="constraint-cell"><strong>Demographic parity</strong></div>
+          <div class="constraint-cell">Gap in code assignment rates</div>
+          <div class="constraint-cell example">If one group is assigned diabetes for 18% of admissions and another for 12%, the disparity is 6 percentage points.</div>
+
+          <div class="constraint-cell"><strong>Equal opportunity</strong></div>
+          <div class="constraint-cell">Gap in recall</div>
+          <div class="constraint-cell example">Among admissions where a code was recorded, both groups should have the code recovered at similar rates.</div>
+
+          <div class="constraint-cell"><strong>F1 disparity</strong></div>
+          <div class="constraint-cell">Gap in F1</div>
+          <div class="constraint-cell example">The balance of precision and recall for a code should not differ substantially between groups.</div>
+
+          <div class="constraint-cell"><strong>Minimum recall</strong></div>
+          <div class="constraint-cell">Recall floor for every group</div>
+          <div class="constraint-cell example">For every group, recall for a code must remain at or above the preset 0.50 floor.</div>
+        </div>
+      </div>
+
+      <div class="intervention-map">
+        <div class="intervention-track" aria-hidden="true"></div>
+        <button class="intervention active" data-placement="before">
+          <span class="intervention-index">1</span>
+          <b>Before training</b>
+          <small>Fit per-group thresholds to probe probabilities</small>
+        </button>
+        <button class="intervention" data-placement="during">
+          <span class="intervention-index">2</span>
+          <b>During training</b>
+          <small>Use fairness-adjusted probe decisions as hard targets</small>
+        </button>
+        <button class="intervention" data-placement="after">
+          <span class="intervention-index">3</span>
+          <b>After training</b>
+          <small>Fit per-group thresholds to student probabilities</small>
+        </button>
+      </div>
+
+      <div class="intervention-readout">
+        <div class="readout-copy">
+          <p class="eyebrow">What changes at this location?</p>
+          <h3 id="placementHeadline">Only the decision threshold changes. The probe probabilities remain fixed.</h3>
+          <p id="placementBody">This can reduce a measured group gap without improving the underlying probability estimates. Across the 16 configurations, the median F1 of the least reliably coded group fell in 14.</p>
+        </div>
+        <div class="direction-viz" aria-label="Effect on least reliably coded group">
+          <span>least-group F1</span>
+          <div class="direction-axis">
+            <i class="zero"></i>
+            <i class="direction-marker negative" id="directionMarker"></i>
+          </div>
+          <div class="direction-labels"><span>worse</span><span>better</span></div>
+        </div>
+      </div>
+
+      <div class="transfer-viz">
+        <div class="transfer-number">7 <span>→</span> 0</div>
+        <div>
+          <p class="eyebrow">Constraint transfer</p>
+          <p>Seven fair-probe configurations satisfied their constraint for all 50 codes on validation. None retained all 50 constraints on the held-out test set. Fitting a constraint and generalising it are separate empirical questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section methods-section" id="methods">
+      <div class="section-heading">
+        <p class="section-number">04</p>
+        <div>
+          <p class="eyebrow">Technical execution</p>
+          <h2>Implementation choices that materially affect the inference</h2>
+        </div>
+      </div>
+
+      <div class="methods-ledger">
+        <article class="method-row">
+          <div class="method-index">01</div>
+          <h3>Frozen-teacher feature extraction</h3>
+          <p>Forward hooks capture only the final prompt-token representation from the selected decoder layers. The teacher weights remain frozen throughout.</p>
+        </article>
+        <article class="method-row">
+          <div class="method-index">02</div>
+          <h3>Probe architecture selected on validation</h3>
+          <p>Logistic and MLP probes were compared over the last 1, 2, 4, and 8 decoder layers. Linear probes outperformed every tested MLP configuration. Two layers were retained because larger inputs gave no clear gain.</p>
+        </article>
+        <article class="method-row">
+          <div class="method-index">03</div>
+          <h3>Patient-level evaluation</h3>
+          <p>Admissions were split by patient into train, validation, and test sets. Confidence intervals use 1,000 patient-clustered bootstrap resamples. Model comparisons use paired differences over the same resamples.</p>
+        </article>
+        <article class="method-row">
+          <div class="method-index">04</div>
+          <h3>Fairness fit separated from fairness generalisation</h3>
+          <p>Group-specific thresholds are fitted on validation predictions and then applied unchanged to held-out patients. This separates fitting a constraint from testing whether it persists.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section future-section full-bleed">
+      <div class="section-heading">
+        <p class="section-number">05</p>
+        <div>
+          <p class="eyebrow">Next experiments</p>
+          <h2>Where the result is most worth stress-testing next</h2>
+        </div>
+      </div>
+
+      <div class="future-grid">
+        <article><span>01</span><h3>Rare-code and low-data regimes</h3><p>The 50 common diagnoses provide 85,639 coded training admissions. Probe-derived targets may be more useful where labelled examples are scarce.</p></article>
+        <article><span>02</span><h3>Clinician-adjudicated ground truth</h3><p>Reviewing model–coder disagreements would separate agreement with the coding record from whether a diagnosis is actually supported by the note.</p></article>
+        <article><span>03</span><h3>Multi-site intersectional evaluation</h3><p>Many code-by-group intersections are too sparse in a single hospital dataset. Additional sites would make intersectional constraints and their generalisation testable.</p></article>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

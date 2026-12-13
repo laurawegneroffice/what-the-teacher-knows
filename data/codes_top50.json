@@ -1,0 +1,202 @@
+[
+  {
+    "icd_code": "E785",
+    "long_title": "Hyperlipidemia, unspecified"
+  },
+  {
+    "icd_code": "I10",
+    "long_title": "Essential (primary) hypertension"
+  },
+  {
+    "icd_code": "K219",
+    "long_title": "Gastro-esophageal reflux disease without esophagitis"
+  },
+  {
+    "icd_code": "F329",
+    "long_title": "Major depressive disorder, single episode, unspecified"
+  },
+  {
+    "icd_code": "I2510",
+    "long_title": "Atherosclerotic heart disease of native coronary artery without angina pectoris"
+  },
+  {
+    "icd_code": "N179",
+    "long_title": "Acute kidney failure, unspecified"
+  },
+  {
+    "icd_code": "F419",
+    "long_title": "Anxiety disorder, unspecified"
+  },
+  {
+    "icd_code": "E039",
+    "long_title": "Hypothyroidism, unspecified"
+  },
+  {
+    "icd_code": "E119",
+    "long_title": "Type 2 diabetes mellitus without complications"
+  },
+  {
+    "icd_code": "G4733",
+    "long_title": "Obstructive sleep apnea (adult) (pediatric)"
+  },
+  {
+    "icd_code": "D649",
+    "long_title": "Anemia, unspecified"
+  },
+  {
+    "icd_code": "E669",
+    "long_title": "Obesity, unspecified"
+  },
+  {
+    "icd_code": "I4891",
+    "long_title": "Unspecified atrial fibrillation"
+  },
+  {
+    "icd_code": "F17210",
+    "long_title": "Nicotine dependence, cigarettes, uncomplicated"
+  },
+  {
+    "icd_code": "J45909",
+    "long_title": "Unspecified asthma, uncomplicated"
+  },
+  {
+    "icd_code": "J449",
+    "long_title": "Chronic obstructive pulmonary disease, unspecified"
+  },
+  {
+    "icd_code": "D62",
+    "long_title": "Acute posthemorrhagic anemia"
+  },
+  {
+    "icd_code": "N390",
+    "long_title": "Urinary tract infection, site not specified"
+  },
+  {
+    "icd_code": "I129",
+    "long_title": "Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease"
+  },
+  {
+    "icd_code": "E1122",
+    "long_title": "Type 2 diabetes mellitus with diabetic chronic kidney disease"
+  },
+  {
+    "icd_code": "E871",
+    "long_title": "Hypo-osmolality and hyponatremia"
+  },
+  {
+    "icd_code": "I252",
+    "long_title": "Old myocardial infarction"
+  },
+  {
+    "icd_code": "N189",
+    "long_title": "Chronic kidney disease, unspecified"
+  },
+  {
+    "icd_code": "E872",
+    "long_title": "Acidosis"
+  },
+  {
+    "icd_code": "G8929",
+    "long_title": "Other chronic pain"
+  },
+  {
+    "icd_code": "I110",
+    "long_title": "Hypertensive heart disease with heart failure"
+  },
+  {
+    "icd_code": "K5900",
+    "long_title": "Constipation, unspecified"
+  },
+  {
+    "icd_code": "N400",
+    "long_title": "Benign prostatic hyperplasia without lower urinary tract symptoms"
+  },
+  {
+    "icd_code": "N183",
+    "long_title": "Chronic kidney disease, stage 3 (moderate)"
+  },
+  {
+    "icd_code": "I480",
+    "long_title": "Paroxysmal atrial fibrillation"
+  },
+  {
+    "icd_code": "I130",
+    "long_title": "Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease"
+  },
+  {
+    "icd_code": "G4700",
+    "long_title": "Insomnia, unspecified"
+  },
+  {
+    "icd_code": "D696",
+    "long_title": "Thrombocytopenia, unspecified"
+  },
+  {
+    "icd_code": "M109",
+    "long_title": "Gout, unspecified"
+  },
+  {
+    "icd_code": "J9601",
+    "long_title": "Acute respiratory failure with hypoxia"
+  },
+  {
+    "icd_code": "J189",
+    "long_title": "Pneumonia, unspecified organism"
+  },
+  {
+    "icd_code": "I5032",
+    "long_title": "Chronic diastolic (congestive) heart failure"
+  },
+  {
+    "icd_code": "E875",
+    "long_title": "Hyperkalemia"
+  },
+  {
+    "icd_code": "D72829",
+    "long_title": "Elevated white blood cell count, unspecified"
+  },
+  {
+    "icd_code": "D509",
+    "long_title": "Iron deficiency anemia, unspecified"
+  },
+  {
+    "icd_code": "E860",
+    "long_title": "Dehydration"
+  },
+  {
+    "icd_code": "G92",
+    "long_title": "Toxic encephalopathy"
+  },
+  {
+    "icd_code": "E1165",
+    "long_title": "Type 2 diabetes mellitus with hyperglycemia"
+  },
+  {
+    "icd_code": "M810",
+    "long_title": "Age-related osteoporosis without current pathological fracture"
+  },
+  {
+    "icd_code": "I959",
+    "long_title": "Hypotension, unspecified"
+  },
+  {
+    "icd_code": "N186",
+    "long_title": "End stage renal disease"
+  },
+  {
+    "icd_code": "E876",
+    "long_title": "Hypokalemia"
+  },
+  {
+    "icd_code": "I5033",
+    "long_title": "Acute on chronic diastolic (congestive) heart failure"
+  },
+  {
+    "icd_code": "A419",
+    "long_title": "Sepsis, unspecified organism"
+  },
+  {
+    "icd_code": "R0902",
+    "long_title": "Hypoxemia"
+  }
+]

@@ -1,0 +1,27 @@
+name: probe-kd-icd
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.15.3
+      - scikit-learn==1.7.2
+      - pandas==2.3.3
+      - joblib==1.5.3
+      - threadpoolctl==3.6.0
+      - oxonfair==0.2.1.11
+      - torch==2.4.0
+      - transformers==4.57.3
+      - tokenizers==0.22.2
+      - accelerate==1.13.0
+      - huggingface_hub==0.36.2
+      - safetensors==0.8.0
+      - sentencepiece==0.2.2
+      - tqdm
+      - pyarrow==25.0.0
+      - h5py==3.16.0
+      - matplotlib==3.10.9

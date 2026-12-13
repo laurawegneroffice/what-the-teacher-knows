@@ -1,0 +1,32 @@
+# Filesystem roots for this project.
+#
+#   cp scripts/paths.local.sh.example scripts/paths.local.sh
+#   $EDITOR scripts/paths.local.sh
+#   source scripts/paths.local.sh
+#
+# scripts/paths.local.sh is gitignored, so your real paths never enter version control. That
+# is what keeps the published repository free of site-specific and personally identifying
+# locations. Do not commit the copy; do not put real paths in this example.
+
+# Long-term storage: raw MIMIC tables, the PLM baselines, the results package.
+export DATA_ROOT=/data/CHANGEME
+
+# Fast scratch: hidden states, probes, students, fairness outputs. Needs ~100 GB.
+export SCRATCH_ROOT=/scratch/CHANGEME
+
+# Home directories. Usually just $HOME on both the cluster and your workstation.
+export HOME_ROOT="$HOME"
+export USER_HOME="$HOME"
+
+# The results package with the 16 fair students and the primary student.
+# Defaults to $DATA_ROOT/results-package/outputs if unset.
+export RESULTS_PKG="$DATA_ROOT/CHANGEME/outputs"
+
+# Where discharge.csv.gz lives. Several scripts also probe a candidate list, but setting this
+# is the reliable route.
+export MIMIC_NOTE_DIR=/path/to/mimic-iv-note/note
+
+# Optional: which teacher namespace to operate on.
+# export TEACHER_ID=qwen2.5-32b
+
+echo "[paths] DATA_ROOT=$DATA_ROOT SCRATCH_ROOT=$SCRATCH_ROOT RESULTS_PKG=$RESULTS_PKG"
